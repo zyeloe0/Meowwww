@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hasib-x-glory
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ADMIN_PASSWORD
+        value: HASIB15
+    # Paid plans only - keep users/credits/squads across deploys: uncomment the disk AND add env DATA_DIR=/data
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1
